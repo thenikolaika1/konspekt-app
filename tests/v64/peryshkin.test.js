@@ -90,8 +90,8 @@ function catalog() {
   }
 
   // ---------- 1. каталог ----------
-  check("каталог: в физике 8 класса два учебника — «Инженеры будущего» и Перышкин, Иванов",
-    lib.books("physics", "8").map((b) => b.id).join() === OLD + "," + BOOK, lib.books("physics", "8").map((b) => b.id));
+  check("каталог: в физике 8 класса «Инженеры будущего» (части 1 и 2, v75) и Перышкин, Иванов — последним",
+    lib.books("physics", "8").map((b) => b.id).join() === OLD + ",physics-8-engineers-2," + BOOK, lib.books("physics", "8").map((b) => b.id));
   check("каталог: новый учебник — «Физика. 8 класс. Базовый уровень», Перышкин, Иванов, Просвещение, 2024, 4-е изд.",
     per.title === "Физика. 8 класс. Базовый уровень" && per.authors === "И. М. Перышкин, А. И. Иванов" && per.publisher === "Просвещение" && per.edition === "2024, 4-е изд., стереотипное", per);
   check("каталог: ровно 62 параграфа, § 1–62 по порядку, все готовы", per.paragraphs.length === 62 && per.paragraphs.every((p, i) => p.number === String(i + 1) && p.ready));
@@ -108,8 +108,8 @@ function catalog() {
     const { ctx, page, errors } = await open(TRIAL, vp);
     await toPhysics(page);
     const books = await page.evaluate(() => [...document.querySelectorAll("[data-lib-book]")].map((b) => ({ id: b.dataset.libBook, text: b.textContent.replace(/\s+/g, " ") })));
-    check(`[${name}] экран «Физика»: два учебника, у нового — авторы и профили «Математический», «Общеобразовательный»`,
-      books.length === 2 && books[0].id === OLD && books[1].id === BOOK && /И\. М\. Перышкин, А\. И\. Иванов/.test(books[1].text) && /Математический/.test(books[1].text) && /Общеобразовательный/.test(books[1].text) && /62 конспект/.test(books[1].text), books);
+    check(`[${name}] экран «Физика»: три учебника (v75: часть 2 «Инженеров»), у Перышкина — авторы и профили «Математический», «Общеобразовательный»`,
+      books.length === 3 && books[0].id === OLD && books[2].id === BOOK && /И\. М\. Перышкин, А\. И\. Иванов/.test(books[2].text) && /Математический/.test(books[2].text) && /Общеобразовательный/.test(books[2].text) && /62 конспект/.test(books[2].text), books);
     check(`[${name}] экран «Физика»: без горизонтальной прокрутки`, !(await hscroll(page)));
     await page.screenshot({ path: path.join(SHOTS, `books-${name}.png`), fullPage: true });
     await click(page, `[data-lib-book="${BOOK}"]`);
