@@ -49,12 +49,12 @@ const relFiles = readdirSync(relDir).filter((f) => /^v\d+-.*manifest\.tsv$/.test
 const rowsOf = (f) => readFileSync(path.join(relDir, f), "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#")).map((l) => l.split("\t"));
 const latest = new Map(), dupInOne = [], newInPatch = [];
 for (const f of relFiles) {
-  const rs = rowsOf(f), patch = parseInt(f.slice(1)) >= 74;
+  const rs = rowsOf(f), patch = /^v74-/.test(f); // v74 — поправки к выпущенным; v75 — новый учебник (часть 2 физики 8 класса)
   if (new Set(rs.map(key)).size !== rs.length) dupInOne.push(f);
   for (const r of rs) { if (patch && !latest.has(key(r))) newInPatch.push(key(r)); latest.set(key(r), r); }
 }
 const allRows = [...latest.values()];
-check("M4. манифесты выпусков: внутри файла без повторов, v62 входит целиком; поправки (v74+) только к уже выпущенным параграфам",
+check("M4. манифесты выпусков: внутри файла без повторов, v62 входит целиком; поправки (v74) только к уже выпущенным параграфам",
   [dupInOne, rows.every((r) => latest.has(key(r))), newInPatch], [[], true, []]);
 const v74 = relFiles.includes("v74-grade8-format-manifest.tsv") ? rowsOf("v74-grade8-format-manifest.tsv") : [];
 check("M4. v74: 181 параграф 8 класса (history-8 26, history-rus-8 42, physics-8-engineers-1 51, physics-8-peryshkin 62), sha256 из 64 hex",

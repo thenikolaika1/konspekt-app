@@ -17,10 +17,10 @@ A=$(trace "../../supabase/functions/analyze-pages"); B=$(trace "file://$V33/supa
 node tests/v66r/protect.test.js
 node tests/v66r/camera-4.test.js
 node tests/v66r/renewal.test.js
-# v72.1 (сборка 73): обновление PWA v72 → v73 под service worker: v72 — из git (6f2a04b, production 17.11.2026), без сети сразу после обновления и после запуска с сетью
-V72=$(mktemp -d); git -C "$ROOT" archive 6f2a04b | tar -x -C "$V72"
-node tests/v66r/sw-update.test.js "$V72" "$ROOT" 72 73 immediate
-node tests/v66r/sw-update.test.js "$V72" "$ROOT" 72 73 relaunch
+# v75 (сборка 75): обновление PWA v73 → v75 под service worker: v73 — из git (3003ea5, production v72.1), без сети сразу после обновления и после запуска с сетью
+V72=$(mktemp -d); git -C "$ROOT" archive 3003ea5 | tar -x -C "$V72"
+node tests/v66r/sw-update.test.js "$V72" "$ROOT" 73 75 immediate
+node tests/v66r/sw-update.test.js "$V72" "$ROOT" 73 75 relaunch
 node tests/v66r/sw-edge.test.js "$V72" "$ROOT"
 bash tests/v66r/rate-limit.test.sh
 bash tests/v66r/owner-tech-limit.test.sh

@@ -551,10 +551,10 @@
       new Promise((resolve, reject) => {
         const css = document.createElement("link");
         css.rel = "stylesheet";
-        css.href = "./owner.css?v=73";
+        css.href = "./owner.css?v=75";
         document.head.appendChild(css);
         const js = document.createElement("script");
-        js.src = "./js/owner.js?v=73";
+        js.src = "./js/owner.js?v=75";
         js.onload = resolve;
         js.onerror = () => {
           ownerLoad = null;
