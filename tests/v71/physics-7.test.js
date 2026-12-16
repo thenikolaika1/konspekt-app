@@ -118,7 +118,7 @@ function catalog() {
   }
 
   // ---------- 1. каталог ----------
-  check("каталог: в физике 7 класса один учебник — «Инженеры будущего», часть 1 (новый)", lib.books("physics", "7").map((b) => b.id).join() === BOOK, lib.books("physics", "7").map((b) => b.id));
+  check("каталог: в физике 7 класса два учебника — «Инженеры будущего», часть 1 (новый)", lib.books("physics", "7").map((b) => b.id).join() === BOOK + ",physics-7-peryshkin", lib.books("physics", "7").map((b) => b.id));
   check("каталог: прежние учебники физики 8 класса не изменились (physics-8-engineers-1 — 51, physics-8-peryshkin — 62); v75: между ними часть 2",
     lib.books("physics", "8").map((b) => b.id).join() === P8 + ",physics-8-engineers-2," + PER && lib.book("physics", P8).paragraphs.length === 51 && lib.book("physics", PER).paragraphs.length === 62, lib.books("physics", "8").map((b) => b.id));
   check("каталог: новый учебник — «Физика. Инженеры будущего. 7 класс. Углублённый уровень. Часть 1», Белага, Воронцова, Ломаченков, Панебратцев; под ред. Панебратцева, Просвещение, 2025, 2-е изд., 7 класс",
@@ -134,8 +134,8 @@ function catalog() {
   check("каталог: все 47 материалов готовы (ready), без текстов в публичном каталоге", ph.paragraphs.length === 47 && ph.paragraphs.every((p) => p.ready && !("content" in p)));
   const ids = lib.subjects().flatMap((s) => s.books.flatMap((b) => b.paragraphs.map((p) => p.id)));
   check("каталог: id не пересекаются ни с одним учебником (physics-7-… ≠ physics-8-…)", new Set(ids).size === ids.length && ph.paragraphs.every((p) => /^physics-7-[a-z0-9-]+$/.test(p.id)));
-  check("каталог: всего готовых конспектов по истории и физике — 241 + 47 = 288; v75: + 42 (физика 8 класса, часть 2) = 330", lib.readyCount({ subjectId: "history" }) + lib.readyCount({ subjectId: "physics" }) === 330);
-  check("каталог: 7 класс в библиотеке — история (60) и физика (47)", lib.subjectsIn("7").map((s) => s.id).join() === "history,physics" && lib.readyCount({ gradeId: "7" }) === 107);
+  check("каталог: всего готовых конспектов по истории и физике — 241 + 47 = 288; v75: + 42 (физика 8 класса, часть 2) = 330; v76: + 77 = 407", lib.readyCount({ subjectId: "history" }) + lib.readyCount({ subjectId: "physics" }) === 407);
+  check("каталог: 7 класс в библиотеке — история (60) и физика (47 + 77)", lib.subjectsIn("7").map((s) => s.id).join() === "history,physics" && lib.readyCount({ gradeId: "7" }) === 184);
   check("каталог: история 7 класса не изменилась — history-7 (26) и history-rus-7 (34)", lib.books("history", "7").map((b) => b.id + ":" + b.paragraphs.length).join() === "history-7:26,history-rus-7:34");
 
   // ---------- 2. экраны на 320 / 390 / 768 ----------
@@ -144,8 +144,8 @@ function catalog() {
     const { ctx, page, errors } = await open(TRIAL, vp);
     await toPhysics(page);
     const books = await page.evaluate(() => [...document.querySelectorAll("[data-lib-book]")].map((b) => ({ id: b.dataset.libBook, text: b.textContent.replace(/\s+/g, " ") })));
-    check(`[${name}] экран «Физика» 7 класса: один учебник — авторы, 47 конспектов и 4 главы`,
-      books.length === 1 && books[0].id === BOOK && /В\. В\. Белага/.test(books[0].text) && /47 конспект/.test(books[0].text) && /4 глав/.test(books[0].text), books);
+    check(`[${name}] экран «Физика» 7 класса: два учебника — авторы, 47 конспектов и 4 главы`,
+      books.length === 2 && books[1].id === "physics-7-peryshkin" && books[0].id === BOOK && /В\. В\. Белага/.test(books[0].text) && /47 конспект/.test(books[0].text) && /4 глав/.test(books[0].text), books);
     check(`[${name}] экран «Физика»: без горизонтальной прокрутки`, !(await hscroll(page)));
     await page.screenshot({ path: path.join(SHOTS, `books-${name}.png`), fullPage: true });
     await click(page, `[data-lib-book="${BOOK}"]`);
