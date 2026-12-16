@@ -134,8 +134,8 @@ function catalog() {
   check("каталог: все 42 материала готовы (ready), без текстов в публичном каталоге", ph.paragraphs.length === 42 && ph.paragraphs.every((p) => p.ready && !("content" in p)));
   const ids = lib.subjects().flatMap((s) => s.books.flatMap((b) => b.paragraphs.map((p) => p.id)));
   check("каталог: id не пересекаются ни с одним учебником (часть 1 — p1–p47, часть 2 — p48–p85, Перышкин — per-p…)", new Set(ids).size === ids.length && ph.paragraphs.every((p) => /^physics-8-(p(4[89]|[5-7]\d|8[0-5])|chapter-[5-8]-summary)$/.test(p.id)));
-  check("каталог: всего готовых конспектов по истории и физике — 288 + 42 = 330", lib.readyCount({ subjectId: "history" }) + lib.readyCount({ subjectId: "physics" }) === 330);
-  check("каталог: 8 класс — история (26 + 42) и физика (51 + 42 + 62); 7 класс без изменений (107)", lib.readyCount({ gradeId: "8" }) === 223 && lib.readyCount({ gradeId: "7" }) === 107, [lib.readyCount({ gradeId: "8" }), lib.readyCount({ gradeId: "7" })]);
+  check("каталог: всего готовых конспектов по истории и физике — 288 + 42 = 330; v76: + 77 = 407", lib.readyCount({ subjectId: "history" }) + lib.readyCount({ subjectId: "physics" }) === 407);
+  check("каталог: 8 класс — история (26 + 42) и физика (51 + 42 + 62); 7 класс (184)", lib.readyCount({ gradeId: "8" }) === 223 && lib.readyCount({ gradeId: "7" }) === 184, [lib.readyCount({ gradeId: "8" }), lib.readyCount({ gradeId: "7" })]);
   check("каталог: история 8 класса не изменилась — history-8 (26) и history-rus-8 (42)", lib.books("history", "8").map((b) => b.id + ":" + b.paragraphs.length).join() === "history-8:26,history-rus-8:42");
 
   // ---------- 2. экраны на 320 / 390 / 768 ----------
