@@ -119,7 +119,7 @@ function catalog() {
   }
 
   // ---------- 1. каталог ----------
-  check("каталог: физика 8 класса — «Инженеры будущего» часть 1, новая часть 2 сразу за ней, Перышкин", lib.books("physics", "8").map((b) => b.id).join() === P8 + "," + BOOK + "," + PER, lib.books("physics", "8").map((b) => b.id));
+  check("каталог: физика 8 класса — «Инженеры будущего» часть 1, новая часть 2 сразу за ней, Перышкин", lib.books("physics", "8").map((b) => b.id).join() === P8 + "," + BOOK + "," + PER + ",physics-8-peryshkin-2021", lib.books("physics", "8").map((b) => b.id));
   check("каталог: прежние учебники физики 8 класса не изменились (51 и 62 материала)", lib.book("physics", P8).paragraphs.length === 51 && lib.book("physics", PER).paragraphs.length === 62 && lib.paragraph("physics", P8, "physics-8-p47")?.title === "Исследовательские работы");
   check("каталог: новый учебник — «Физика. Инженеры будущего. 8 класс. Углублённый уровень. Часть 2», Белага, Воронцова, Ломаченков, Панебратцев; под ред. Панебратцева, Просвещение, 2025, 2-е изд., 8 класс",
     ph && ph.title === "Физика. Инженеры будущего. 8 класс. Углублённый уровень. Часть 2" && ph.authors === "В. В. Белага, Н. И. Воронцова, И. А. Ломаченков, Ю. А. Панебратцев; под ред. Ю. А. Панебратцева" &&
@@ -134,8 +134,8 @@ function catalog() {
   check("каталог: все 42 материала готовы (ready), без текстов в публичном каталоге", ph.paragraphs.length === 42 && ph.paragraphs.every((p) => p.ready && !("content" in p)));
   const ids = lib.subjects().flatMap((s) => s.books.flatMap((b) => b.paragraphs.map((p) => p.id)));
   check("каталог: id не пересекаются ни с одним учебником (часть 1 — p1–p47, часть 2 — p48–p85, Перышкин — per-p…)", new Set(ids).size === ids.length && ph.paragraphs.every((p) => /^physics-8-(p(4[89]|[5-7]\d|8[0-5])|chapter-[5-8]-summary)$/.test(p.id)));
-  check("каталог: всего готовых конспектов по истории и физике — 288 + 42 = 330; v76: + 77 = 407", lib.readyCount({ subjectId: "history" }) + lib.readyCount({ subjectId: "physics" }) === 407);
-  check("каталог: 8 класс — история (26 + 42) и физика (51 + 42 + 62); 7 класс (184)", lib.readyCount({ gradeId: "8" }) === 223 && lib.readyCount({ gradeId: "7" }) === 184, [lib.readyCount({ gradeId: "8" }), lib.readyCount({ gradeId: "7" })]);
+  check("каталог: всего готовых конспектов по истории и физике — 288 + 42 = 330; v76: + 77 = 407; v77: + 76 = 483", lib.readyCount({ subjectId: "history" }) + lib.readyCount({ subjectId: "physics" }) === 483);
+  check("каталог: 8 класс — история (26 + 42) и физика (51 + 42 + 62 + 76); 7 класс (184)", lib.readyCount({ gradeId: "8" }) === 299 && lib.readyCount({ gradeId: "7" }) === 184, [lib.readyCount({ gradeId: "8" }), lib.readyCount({ gradeId: "7" })]);
   check("каталог: история 8 класса не изменилась — history-8 (26) и history-rus-8 (42)", lib.books("history", "8").map((b) => b.id + ":" + b.paragraphs.length).join() === "history-8:26,history-rus-8:42");
 
   // ---------- 2. экраны на 320 / 390 / 768 ----------
@@ -145,8 +145,8 @@ function catalog() {
     await toPhysics(page);
     const books = await page.evaluate(() => [...document.querySelectorAll("[data-lib-book]")].map((b) => ({ id: b.dataset.libBook, text: b.textContent.replace(/\s+/g, " ") })));
     const nb = books.find((b) => b.id === BOOK) || { text: "" };
-    check(`[${name}] экран «Физика» 8 класса: три учебника, новый — второй (авторы, 42 конспекта, 4 главы)`,
-      books.map((b) => b.id).join() === [P8, BOOK, PER].join() && /В\. В\. Белага/.test(nb.text) && /42 конспект/.test(nb.text) && /4 глав/.test(nb.text), books);
+    check(`[${name}] экран «Физика» 8 класса: четыре учебника, новый — второй (авторы, 42 конспекта, 4 главы)`,
+      books.map((b) => b.id).join() === [P8, BOOK, PER, "physics-8-peryshkin-2021"].join() && /В\. В\. Белага/.test(nb.text) && /42 конспект/.test(nb.text) && /4 глав/.test(nb.text), books);
     check(`[${name}] экран «Физика»: без горизонтальной прокрутки`, !(await hscroll(page)));
     await page.screenshot({ path: path.join(SHOTS, `books-${name}.png`), fullPage: true });
     await click(page, `[data-lib-book="${BOOK}"]`);

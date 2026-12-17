@@ -88,7 +88,7 @@ function catalog() {
   for (let i = 1; i <= 12; ++i) expected.push('lab-' + i);
   const ids = expected.map(s => 'physics-7-per-' + s);
   check('Порядок 60 параграфов, пяти итогов и 12 работ', ph.grade === '7' && ph.paragraphs.map(p=>p.id).join() === ids.join() && ph.paragraphs.every(p=>p.ready));
-  check('Общее число готовых материалов', lib.readyCount() === 407);
+  check('Общее число готовых материалов', lib.readyCount() === 483);
   for (const width of [320,768,1440]) {
     const {ctx,page,errors} = await open({...TRIAL,status:'paid',kind:'paid'}, {width,height:900}, {dark:width===768});
     await toPhysics(page);
